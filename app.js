@@ -21,33 +21,6 @@
     setTimeout(hide, 4000);
   }());
 
-  /* Вход первого экрана играет один раз и только после того, как прелоадер закрыт.
-     Без этого анимации уходили под лоадер: экран появлялся «статично», а при
-     повторной отрисовке проигрывался заново. Класс is-live снимает паузу в CSS. */
-  (function heroEntrance() {
-    const hero = document.querySelector(".hero-v3");
-    if (!hero) return;
-    let started = false;
-    const go = function () {
-      if (started) return;
-      started = true;
-      hero.classList.add("is-live");
-    };
-    const loader = document.getElementById("tp-loader");
-    if (loader) {
-      if (loader.classList.contains("is-done")) setTimeout(go, 280);
-      else if (typeof MutationObserver === "function") {
-        const obs = new MutationObserver(function () {
-          if (loader.classList.contains("is-done")) { obs.disconnect(); setTimeout(go, 280); }
-        });
-        obs.observe(loader, { attributes: true, attributeFilter: ["class"] });
-      }
-    }
-    if (document.readyState === "complete") setTimeout(go, 320);
-    else window.addEventListener("load", function () { setTimeout(go, 320); });
-    setTimeout(go, 4400); /* страховка: экран не должен ждать вечно */
-  }());
-
   const CFG = window.TONPLAT_CONFIG;
   const DATA = window.TONPLAT_DATA;
   const ITEMS_BY_ID = new Map();
@@ -536,6 +509,8 @@
     drawer.setAttribute("aria-hidden", "false");
     backdrop.classList.add("is-open");
     if (openBtn) openBtn.setAttribute("aria-expanded", "true");
+    const heroBtn = document.getElementById("hero-open-builder");
+    if (heroBtn) heroBtn.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
 
     const closeBtn = document.getElementById("close-table-btn");
@@ -554,6 +529,8 @@
     drawer.setAttribute("aria-hidden", "true");
     backdrop.classList.remove("is-open");
     if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+    const heroBtn = document.getElementById("hero-open-builder");
+    if (heroBtn) heroBtn.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
 
     if (restoreFocus && state.lastFocusBeforeDrawer && typeof state.lastFocusBeforeDrawer.focus === "function") {
@@ -802,7 +779,7 @@
     const payload = {
       name: name,
       phone: phone,
-      message: message + "\n\nСогласие на обработку ПД (ред. 23.11.2026): подтверждено отдельной отметкой на сайте.",
+      message: message + "\n\nСогласие на обработку ПД (версия 2.2): пользователь подтвердил отдельной отметкой перед отправкой заявки.",
     };
     // Honeypot: скрытое поле-ловушка из кабинета Zapnoty, человек его не заполняет.
     const hpField = CFG.zapnoty && CFG.zapnoty.honeypot ? String(CFG.zapnoty.honeypot) : "";
