@@ -31,7 +31,7 @@
   <link rel="apple-touch-icon" href="./logo.png">
 
   <link rel="preconnect" href="https://api.zapnoty.com" crossorigin>
-  <link rel="preload" as="image" href="./hero-table.png" fetchpriority="high">
+  <link rel="preload" as="image" href="./hero-table.webp" imagesrcset="./hero-table-800.webp 800w, ./hero-table.webp 1376w" imagesizes="(max-width: 767px) 100vw, (max-width: 1340px) 90vw, 1200px" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="./tokens.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./legal.css">
@@ -572,7 +572,10 @@
       <div class="tp-hero-wrap">
         <h1 class="tp-hero-title" id="tp-hero-title"><span>Ваше</span> <span>событие.</span></h1>
         <div class="tp-hero-photo">
-          <img src="./hero-table.png" alt="Фуршетный стол с креветками в темпуре, тарталетками с икрой, рулетиками с ветчиной и брускеттами" fetchpriority="high">
+          <picture>
+            <source type="image/webp" srcset="./hero-table-800.webp 800w, ./hero-table.webp 1376w" sizes="(max-width: 767px) 100vw, (max-width: 1340px) 90vw, 1200px">
+            <img src="./hero-table.jpg" alt="Фуршетный стол с креветками в темпуре, тарталетками с икрой, рулетиками с ветчиной и брускеттами" fetchpriority="high" decoding="async" width="1376" height="768">
+          </picture>
         </div>
         <p class="tp-hero-statement"><span>Наш</span> <span>стол.</span></p>
         <p class="tp-hero-subtitle">Фуршеты, банкеты и события в Самаре</p>
